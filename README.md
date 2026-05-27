@@ -1,5 +1,9 @@
 # Competitor Intel Agent
 
+## 页面展示
+
+![Competitor Intel Agent 工作台预览](docs/assets/dashboard-preview.png)
+
 面向 AI 产品经理的竞品情报项目：以国内电商 AIGC / 商家工具市场为主，海外平台作为 benchmark，自动抓取竞品 changelog、博客、RSS 和宣发页，统一归档去重，并按固定周期生成竞品动态报告。
 
 这个项目参考了本地 `参考` 项目的思路，但改成 Python/FastAPI 技术栈：

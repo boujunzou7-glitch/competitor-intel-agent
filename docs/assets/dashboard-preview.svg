@@ -1,0 +1,115 @@
+<svg width="1280" height="760" viewBox="0 0 1280 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="760" fill="#f6f7f9"/>
+  <rect x="28" y="28" width="1224" height="704" rx="18" fill="#ffffff" stroke="#d8dee8"/>
+  <rect x="28" y="28" width="280" height="704" rx="18" fill="#101820"/>
+  <rect x="288" y="28" width="20" height="704" fill="#101820"/>
+
+  <text x="58" y="78" fill="#f8fafc" font-family="Inter, Microsoft YaHei, Arial" font-size="25" font-weight="700">Competitor Intel</text>
+  <text x="58" y="106" fill="#a9b6c7" font-family="Inter, Microsoft YaHei, Arial" font-size="14">电商 AIGC 竞品情报工作台</text>
+
+  <text x="58" y="156" fill="#dbe5f2" font-family="Inter, Microsoft YaHei, Arial" font-size="15" font-weight="700">监控源</text>
+  <g>
+    <rect x="52" y="174" width="220" height="58" rx="8" fill="#1b2733" stroke="#334155"/>
+    <text x="70" y="199" fill="#f8fafc" font-family="Inter, Microsoft YaHei, Arial" font-size="15" font-weight="700">京东言犀</text>
+    <text x="70" y="219" fill="#bdc7d6" font-family="Inter, Microsoft YaHei, Arial" font-size="12">国内 · yanxi.jd.com · P5</text>
+  </g>
+  <g>
+    <rect x="52" y="244" width="220" height="58" rx="8" fill="#1b2733" stroke="#334155"/>
+    <text x="70" y="269" fill="#f8fafc" font-family="Inter, Microsoft YaHei, Arial" font-size="15" font-weight="700">抖音电商罗盘</text>
+    <text x="70" y="289" fill="#bdc7d6" font-family="Inter, Microsoft YaHei, Arial" font-size="12">国内 · compass.jinritemai.com</text>
+  </g>
+  <g>
+    <rect x="52" y="314" width="220" height="58" rx="8" fill="#1b2733" stroke="#334155"/>
+    <text x="70" y="339" fill="#f8fafc" font-family="Inter, Microsoft YaHei, Arial" font-size="15" font-weight="700">Shopify Changelog</text>
+    <text x="70" y="359" fill="#bdc7d6" font-family="Inter, Microsoft YaHei, Arial" font-size="12">海外 benchmark · P4</text>
+  </g>
+
+  <text x="58" y="428" fill="#dbe5f2" font-family="Inter, Microsoft YaHei, Arial" font-size="15" font-weight="700">采集健康</text>
+  <rect x="52" y="446" width="220" height="58" rx="8" fill="#1b2733" stroke="#334155"/>
+  <circle cx="72" cy="474" r="5" fill="#8ce5bd"/>
+  <text x="88" y="478" fill="#f8fafc" font-family="Inter, Microsoft YaHei, Arial" font-size="14">10 个来源正常</text>
+  <text x="70" y="496" fill="#bdc7d6" font-family="Inter, Microsoft YaHei, Arial" font-size="12">最近一次采集成功率 90%+</text>
+
+  <rect x="308" y="28" width="944" height="94" fill="#ffffff"/>
+  <text x="344" y="73" fill="#17202a" font-family="Inter, Microsoft YaHei, Arial" font-size="28" font-weight="700">竞品情报工作台</text>
+  <text x="344" y="101" fill="#64748b" font-family="Inter, Microsoft YaHei, Arial" font-size="14">国内优先，海外对照 · 自动采集、分析并生成 PM 决策报告</text>
+  <rect x="1004" y="58" width="88" height="38" rx="8" fill="#ffffff" stroke="#d8dee8"/>
+  <text x="1025" y="82" fill="#17202a" font-family="Inter, Microsoft YaHei, Arial" font-size="14">生成报告</text>
+  <rect x="1104" y="58" width="112" height="38" rx="8" fill="#1f7a8c"/>
+  <text x="1122" y="82" fill="#ffffff" font-family="Inter, Microsoft YaHei, Arial" font-size="14">运行采集分析</text>
+
+  <g>
+    <rect x="344" y="148" width="192" height="92" rx="8" fill="#ffffff" stroke="#d8dee8"/>
+    <text x="366" y="179" fill="#64748b" font-family="Inter, Microsoft YaHei, Arial" font-size="13">监控源</text>
+    <text x="366" y="218" fill="#17202a" font-family="Inter, Microsoft YaHei, Arial" font-size="34" font-weight="700">10</text>
+  </g>
+  <g>
+    <rect x="558" y="148" width="192" height="92" rx="8" fill="#ffffff" stroke="#d8dee8"/>
+    <text x="580" y="179" fill="#64748b" font-family="Inter, Microsoft YaHei, Arial" font-size="13">原始动态</text>
+    <text x="580" y="218" fill="#17202a" font-family="Inter, Microsoft YaHei, Arial" font-size="34" font-weight="700">30</text>
+  </g>
+  <g>
+    <rect x="772" y="148" width="192" height="92" rx="8" fill="#ffffff" stroke="#d8dee8"/>
+    <text x="794" y="179" fill="#64748b" font-family="Inter, Microsoft YaHei, Arial" font-size="13">AI 洞察</text>
+    <text x="794" y="218" fill="#17202a" font-family="Inter, Microsoft YaHei, Arial" font-size="34" font-weight="700">20</text>
+  </g>
+  <g>
+    <rect x="986" y="148" width="230" height="92" rx="8" fill="#ffffff" stroke="#d8dee8"/>
+    <text x="1008" y="179" fill="#64748b" font-family="Inter, Microsoft YaHei, Arial" font-size="13">最新报告</text>
+    <text x="1008" y="218" fill="#17202a" font-family="Inter, Microsoft YaHei, Arial" font-size="30" font-weight="700">已生成</text>
+  </g>
+
+  <g>
+    <rect x="344" y="268" width="872" height="48" rx="8" fill="#ffffff" stroke="#d8dee8"/>
+    <rect x="362" y="280" width="104" height="24" rx="12" fill="#e8f3f5"/>
+    <text x="383" y="297" fill="#1f7a8c" font-family="Inter, Microsoft YaHei, Arial" font-size="13">国内优先</text>
+    <rect x="484" y="280" width="104" height="24" rx="12" fill="#f7e9ef"/>
+    <text x="505" y="297" fill="#b8325f" font-family="Inter, Microsoft YaHei, Arial" font-size="13">影响分 ≥ 3</text>
+    <rect x="606" y="280" width="124" height="24" rx="12" fill="#eef2f7"/>
+    <text x="628" y="297" fill="#64748b" font-family="Inter, Microsoft YaHei, Arial" font-size="13">全部竞品源</text>
+  </g>
+
+  <rect x="344" y="340" width="536" height="336" rx="8" fill="#ffffff" stroke="#d8dee8"/>
+  <rect x="344" y="340" width="536" height="54" rx="8" fill="#ffffff"/>
+  <text x="366" y="374" fill="#17202a" font-family="Inter, Microsoft YaHei, Arial" font-size="18" font-weight="700">高优先级洞察</text>
+  <text x="708" y="374" fill="#64748b" font-family="Inter, Microsoft YaHei, Arial" font-size="13">每页 6 条 · 点击查看详情</text>
+  <line x1="344" y1="394" x2="880" y2="394" stroke="#d8dee8"/>
+  <text x="366" y="426" fill="#64748b" font-family="Inter, Microsoft YaHei, Arial" font-size="12">动态</text>
+  <text x="642" y="426" fill="#64748b" font-family="Inter, Microsoft YaHei, Arial" font-size="12">分类</text>
+  <text x="740" y="426" fill="#64748b" font-family="Inter, Microsoft YaHei, Arial" font-size="12">分数</text>
+  <line x1="344" y1="442" x2="880" y2="442" stroke="#edf1f5"/>
+
+  <g font-family="Inter, Microsoft YaHei, Arial" font-size="13">
+    <text x="366" y="476" fill="#17202a" font-weight="700">抖音电商罗盘 · 全链路数据诊断与策略推荐</text>
+    <rect x="642" y="458" width="72" height="24" rx="12" fill="#e8f3f5"/>
+    <text x="657" y="475" fill="#1f7a8c">商家效率</text>
+    <rect x="744" y="456" width="34" height="28" rx="14" fill="#1f7a8c"/>
+    <text x="754" y="475" fill="#ffffff" font-weight="700">5</text>
+    <line x1="344" y1="500" x2="880" y2="500" stroke="#edf1f5"/>
+
+    <text x="366" y="534" fill="#17202a" font-weight="700">百度智能云曦灵 · 数字人开放平台</text>
+    <rect x="642" y="516" width="72" height="24" rx="12" fill="#f7e9ef"/>
+    <text x="657" y="533" fill="#b8325f">内容生成</text>
+    <rect x="744" y="514" width="34" height="28" rx="14" fill="#1f7a8c"/>
+    <text x="754" y="533" fill="#ffffff" font-weight="700">5</text>
+    <line x1="344" y1="558" x2="880" y2="558" stroke="#edf1f5"/>
+
+    <text x="366" y="592" fill="#17202a" font-weight="700">Shopify · More admin intents support Settings</text>
+    <rect x="642" y="574" width="72" height="24" rx="12" fill="#eef2f7"/>
+    <text x="657" y="591" fill="#64748b">海外对照</text>
+    <rect x="744" y="572" width="34" height="28" rx="14" fill="#1f7a8c"/>
+    <text x="754" y="591" fill="#ffffff" font-weight="700">5</text>
+  </g>
+
+  <rect x="902" y="340" width="314" height="336" rx="8" fill="#ffffff" stroke="#d8dee8"/>
+  <text x="926" y="374" fill="#17202a" font-family="Inter, Microsoft YaHei, Arial" font-size="18" font-weight="700">洞察详情</text>
+  <line x1="902" y1="394" x2="1216" y2="394" stroke="#d8dee8"/>
+  <rect x="926" y="418" width="88" height="24" rx="12" fill="#e8f3f5"/>
+  <text x="945" y="435" fill="#1f7a8c" font-family="Inter, Microsoft YaHei, Arial" font-size="12">国内市场</text>
+  <text x="926" y="474" fill="#17202a" font-family="Inter, Microsoft YaHei, Arial" font-size="17" font-weight="700">PM 判断</text>
+  <text x="926" y="506" fill="#475569" font-family="Inter, Microsoft YaHei, Arial" font-size="13">竞品正在把 AI 能力嵌入商家</text>
+  <text x="926" y="528" fill="#475569" font-family="Inter, Microsoft YaHei, Arial" font-size="13">后台高频任务流，优先提升经营</text>
+  <text x="926" y="550" fill="#475569" font-family="Inter, Microsoft YaHei, Arial" font-size="13">效率、内容生成和营销转化。</text>
+  <rect x="926" y="584" width="112" height="38" rx="8" fill="#1f7a8c"/>
+  <text x="947" y="608" fill="#ffffff" font-family="Inter, Microsoft YaHei, Arial" font-size="14">查看完整详情</text>
+</svg>

@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Competitor Intel Agent</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6f7f9;
+        --panel: #ffffff;
+        --ink: #17202a;
+        --muted: #64748b;
+        --line: #d8dee8;
+        --accent: #1f7a8c;
+        --accent-2: #b8325f;
+        --soft: #e8f3f5;
+        --shadow: 0 12px 30px rgba(24, 38, 56, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", "Microsoft YaHei", sans-serif;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .shell {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+      }
+
+      aside {
+        border-right: 1px solid var(--line);
+        background: #101820;
+        color: #f8fafc;
+        padding: 22px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .brand {
+        display: grid;
+        gap: 4px;
+      }
+
+      .brand strong {
+        font-size: 20px;
+      }
+
+      .brand span {
+        color: #a9b6c7;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .source-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .source {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 8px;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .source b {
+        display: block;
+        font-size: 14px;
+      }
+
+      .source small {
+        color: #bdc7d6;
+      }
+
+      .health-list {
+        display: grid;
+        gap: 8px;
+      }
+
+      .health {
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 8px;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        display: grid;
+        gap: 3px;
+      }
+
+      .health b {
+        font-size: 13px;
+      }
+
+      .health small {
+        color: #bdc7d6;
+        overflow-wrap: anywhere;
+      }
+
+      .health .ok {
+        color: #8ce5bd;
+      }
+
+      .health .bad {
+        color: #ffb4b4;
+      }
+
+      main {
+        min-width: 0;
+        display: grid;
+        grid-template-rows: auto auto auto minmax(0, 1fr);
+      }
+
+      header {
+        padding: 22px 28px;
+        border-bottom: 1px solid var(--line);
+        background: var(--panel);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 24px;
+        letter-spacing: 0;
+      }
+
+      .subtitle {
+        margin-top: 4px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .btn {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--ink);
+        min-height: 38px;
+        padding: 0 14px;
+        cursor: pointer;
+      }
+
+      .btn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+
+      .stats {
+        padding: 18px 28px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(130px, 1fr));
+        gap: 14px;
+      }
+
+      .metric {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 16px;
+        box-shadow: var(--shadow);
+      }
+
+      .metric span {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .metric strong {
+        display: block;
+        margin-top: 8px;
+        font-size: 26px;
+      }
+
+      .filters {
+        padding: 0 28px 18px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 12px;
+      }
+
+      .field {
+        display: grid;
+        gap: 6px;
+      }
+
+      .field label {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .field select {
+        min-height: 38px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        padding: 0 10px;
+        min-width: 140px;
+      }
+
+      .workspace {
+        min-height: 0;
+        padding: 0 28px 28px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+        gap: 18px;
+      }
+
+      .panel {
+        min-height: 0;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .panel-head {
+        padding: 16px 18px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .panel-head h2 {
+        margin: 0;
+        font-size: 17px;
+      }
+
+      .status {
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .table-wrap {
+        overflow: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+      }
+
+      th,
+      td {
+        padding: 13px 14px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+        vertical-align: top;
+        font-size: 14px;
+      }
+
+      th {
+        color: var(--muted);
+        background: #fbfcfd;
+        font-weight: 600;
+      }
+
+      .title-cell {
+        width: 34%;
+        font-weight: 650;
+      }
+
+      .insight-row {
+        cursor: pointer;
+      }
+
+      .insight-row:hover {
+        background: #f8fbfc;
+      }
+
+      .insight-row.active {
+        background: #eef7f8;
+      }
+
+      .source-name {
+        color: var(--muted);
+        display: block;
+        margin-bottom: 4px;
+        font-size: 12px;
+      }
+
+      .score {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 34px;
+        height: 26px;
+        border-radius: 999px;
+        background: var(--soft);
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .tag {
+        display: inline-flex;
+        max-width: 100%;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: #f7e8ee;
+        color: var(--accent-2);
+        font-size: 12px;
+        overflow-wrap: anywhere;
+      }
+
+      .pager {
+        border-top: 1px solid var(--line);
+        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .pager-controls {
+        display: flex;
+        gap: 8px;
+      }
+
+      .detail {
+        padding: 18px;
+        overflow: auto;
+        display: grid;
+        gap: 16px;
+      }
+
+      .detail h3 {
+        margin: 0;
+        line-height: 1.35;
+        font-size: 20px;
+      }
+
+      .detail-section {
+        display: grid;
+        gap: 8px;
+      }
+
+      .detail-section b {
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .detail-section p {
+        margin: 0;
+        line-height: 1.65;
+      }
+
+      .line-clamp {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .line-clamp.two {
+        -webkit-line-clamp: 2;
+      }
+
+      .line-clamp.three {
+        -webkit-line-clamp: 3;
+      }
+
+      .line-clamp.four {
+        -webkit-line-clamp: 4;
+      }
+
+      .detail-actions {
+        display: flex;
+        justify-content: flex-end;
+      }
+
+      .detail-section ul {
+        margin: 0;
+        padding-left: 20px;
+        line-height: 1.7;
+      }
+
+      .detail-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .score-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .score-card {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px;
+        background: #fbfcfd;
+      }
+
+      .score-card span {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .score-card strong {
+        display: block;
+        margin-top: 4px;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 8px;
+      }
+
+      .tab {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        min-height: 32px;
+        padding: 0 10px;
+        cursor: pointer;
+      }
+
+      .tab.active {
+        color: #fff;
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+
+      .report {
+        padding: 18px;
+        white-space: pre-wrap;
+        overflow: auto;
+        line-height: 1.65;
+        font-size: 14px;
+      }
+
+      .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        background: rgba(15, 23, 42, 0.46);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .modal-backdrop[hidden] {
+        display: none;
+      }
+
+      .modal {
+        width: min(880px, 100%);
+        max-height: min(780px, calc(100vh - 48px));
+        background: var(--panel);
+        border-radius: 8px;
+        box-shadow: 0 24px 70px rgba(15, 23, 42, 0.28);
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr);
+        overflow: hidden;
+      }
+
+      .modal-head {
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .modal-head h2 {
+        margin: 0;
+        font-size: 20px;
+        line-height: 1.35;
+      }
+
+      .modal-body {
+        overflow: auto;
+        padding: 20px;
+        display: grid;
+        gap: 18px;
+      }
+
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        padding: 16px 20px;
+        border-top: 1px solid var(--line);
+      }
+
+      @media (max-width: 980px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+
+        aside {
+          display: none;
+        }
+
+        header {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .actions {
+          justify-content: flex-start;
+        }
+
+        .stats,
+        .filters,
+        .workspace {
+          grid-template-columns: 1fr;
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <aside>
+        <div class="brand">
+          <strong>Competitor Intel</strong>
+          <span>电商 AIGC 竞品动态采集、归档、洞察与报告分发工作台</span>
+        </div>
+        <section>
+          <h2 style="font-size: 14px; color: #dbe5f2">监控源</h2>
+          <div class="source-list" id="sourceList"></div>
+        </section>
+        <section>
+          <h2 style="font-size: 14px; color: #dbe5f2">采集健康</h2>
+          <div class="health-list" id="healthList"></div>
+        </section>
+      </aside>
+      <main>
+        <header>
+          <div>
+            <h1>竞品情报工作台</h1>
+            <div class="subtitle" id="statusText">等待数据加载</div>
+          </div>
+          <div class="actions">
+            <button class="btn" id="reportBtn">生成报告</button>
+            <button class="btn primary" id="runBtn">运行采集分析</button>
+          </div>
+        </header>
+
+        <section class="stats">
+          <div class="metric"><span>监控源</span><strong id="sourceCount">0</strong></div>
+          <div class="metric"><span>原始动态</span><strong id="rawCount">0</strong></div>
+          <div class="metric"><span>AI 洞察</span><strong id="insightCount">0</strong></div>
+          <div class="metric"><span>最新报告</span><strong id="reportState">无</strong></div>
+        </section>
+
+        <section class="filters">
+          <div class="field">
+            <label for="marketFilter">市场</label>
+            <select id="marketFilter">
+              <option value="domestic" selected>国内优先</option>
+              <option value="overseas">海外对照</option>
+              <option value="">全部市场</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sourceFilter">竞品源</label>
+            <select id="sourceFilter"><option value="">全部来源</option></select>
+          </div>
+          <div class="field">
+            <label for="categoryFilter">赛道分类</label>
+            <select id="categoryFilter"><option value="">全部分类</option></select>
+          </div>
+          <div class="field">
+            <label for="impactFilter">最低影响分</label>
+            <select id="impactFilter">
+              <option value="1">≥ 1</option>
+              <option value="2">≥ 2</option>
+              <option value="3" selected>≥ 3</option>
+              <option value="4">≥ 4</option>
+              <option value="5">= 5</option>
+            </select>
+          </div>
+          <button class="btn" id="applyFilters">应用筛选</button>
+        </section>
+
+        <section class="workspace">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>高优先级洞察</h2>
+              <span class="status" id="pageStatus">按影响分排序</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="title-cell">动态</th>
+                    <th>分类</th>
+                    <th>判断</th>
+                    <th style="width: 72px">分数</th>
+                  </tr>
+                </thead>
+                <tbody id="insightRows"></tbody>
+              </table>
+            </div>
+            <div class="pager">
+              <span class="status" id="pagerText">第 1 页</span>
+              <div class="pager-controls">
+                <button class="btn" id="prevPage">上一页</button>
+                <button class="btn" id="nextPage">下一页</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <h2 id="sideTitle">洞察详情</h2>
+            </div>
+            <div class="detail" id="detailPanel"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="detailModal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-head">
+          <h2 id="modalTitle">洞察详情</h2>
+          <button class="btn" id="closeModal">关闭</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </section>
+    </div>
+
+    <div class="modal-backdrop" id="reportModal" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+        <div class="modal-head">
+          <h2 id="reportModalTitle">生成 Word 报告</h2>
+          <button class="btn" id="closeReportModal">关闭</button>
+        </div>
+        <div class="modal-body">
+          <div class="field">
+            <label for="reportCycle">报告类型</label>
+            <select id="reportCycle">
+              <option value="weekly" selected>周报（近 7 天）</option>
+              <option value="daily">日报（近 1 天）</option>
+              <option value="monthly">月报（近 30 天）</option>
+              <option value="custom">自定义时间段</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reportDays">报告覆盖天数</label>
+            <select id="reportDays">
+              <option value="1">近 1 天</option>
+              <option value="7" selected>近 7 天</option>
+              <option value="14">近 14 天</option>
+              <option value="30">近 30 天</option>
+              <option value="90">近 90 天</option>
+            </select>
+          </div>
+          <p class="status">报告会根据当前页面的市场、竞品源、赛道分类和最低影响分筛选生成，并自动下载 Word 文件。</p>
+        </div>
+        <div class="modal-actions">
+          <button class="btn" id="cancelReportModal">取消</button>
+          <button class="btn primary" id="confirmReportDownload">生成并下载</button>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const state = {
+        insights: [],
+        sources: [],
+        selectedId: null,
+        page: 1,
+        pageSize: 6,
+      };
+      const isLocalPreview =
+        ["", "localhost", "127.0.0.1"].includes(window.location.hostname) &&
+        window.location.port !== "8010";
+      const API_BASE = isLocalPreview ? "http://127.0.0.1:8010/api" : "/api";
+
+      async function api(path, options = {}) {
+        const res = await fetch(`${API_BASE}${path}`, {
+          headers: { "Content-Type": "application/json" },
+          ...options,
+        });
+        if (!res.ok) throw new Error(await res.text());
+        const type = res.headers.get("content-type") || "";
+        return type.includes("application/json") ? res.json() : res.text();
+      }
+
+      async function downloadApi(path, payload) {
+        const res = await fetch(`${API_BASE}${path}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error(await res.text());
+        const blob = await res.blob();
+        const disposition = res.headers.get("content-disposition") || "";
+        const match = disposition.match(/filename\\*=UTF-8''([^;]+)|filename=\"?([^\";]+)\"?/);
+        const filename = decodeURIComponent(match?.[1] || match?.[2] || "competitor_report.docx");
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function reportPayload() {
+        const source = $("sourceFilter").value;
+        const category = $("categoryFilter").value;
+        const cycle = $("reportCycle").value;
+        return {
+          days: Number($("reportDays").value),
+          cycle,
+          market: $("marketFilter").value || "all",
+          min_impact: Number($("impactFilter").value),
+          source_ids: source ? [source] : [],
+          categories: category ? [category] : [],
+        };
+      }
+
+      function setBusy(isBusy, text) {
+        $("runBtn").disabled = isBusy;
+        $("reportBtn").disabled = isBusy;
+        $("statusText").textContent = text;
+      }
+
+      function escapeHtml(value) {
+        return String(value || "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+
+      function parseActions(value) {
+        return String(value || "")
+          .split("\n")
+          .map((line) => line.replace(/^- /, "").trim())
+          .filter(Boolean);
+      }
+
+      function selectedInsight() {
+        return state.insights.find((item) => item.id === state.selectedId) || state.insights[0] || null;
+      }
+
+      function renderDetailSections(row, isPreview) {
+        const actions = parseActions(row.suggested_actions);
+        let agentScores = {};
+        try {
+          agentScores = typeof row.agent_scores === "string" ? JSON.parse(row.agent_scores) : row.agent_scores || {};
+        } catch (err) {
+          agentScores = {};
+        }
+        const clampSummary = isPreview ? "line-clamp three" : "";
+        const clampRaw = isPreview ? "line-clamp four" : "";
+        const clampTakeaway = isPreview ? "line-clamp three" : "";
+        const actionItems = actions
+          .map((action, index) => {
+            const hidden = isPreview && index > 1 ? " hidden" : "";
+            return `<li${hidden}>${escapeHtml(action)}</li>`;
+          })
+          .join("");
+        return `
+          <div>
+            <h3 class="${isPreview ? "line-clamp two" : ""}">${escapeHtml(row.title)}</h3>
+            <div class="detail-meta">
+              <span class="tag">${escapeHtml(row.source_name)}</span>
+              <span class="tag">${escapeHtml(row.category)}</span>
+              <span class="score">${row.impact_score}</span>
+            </div>
+          </div>
+          <div class="detail-section">
+            <b>动态摘要</b>
+            <p class="${clampSummary}">${escapeHtml(row.summary)}</p>
+          </div>
+          <div class="detail-section">
+            <b>结构化判断</b>
+            <p class="${isPreview ? "line-clamp three" : ""}">
+              用户对象：${escapeHtml(row.user_segment || "未识别")}；
+              产品模块：${escapeHtml(row.product_module || "综合")}；
+              竞品意图：${escapeHtml(row.competitor_intent || "未识别")}。
+            </p>
+          </div>
+          <div class="detail-section">
+            <b>原始动态内容</b>
+            <p class="${clampRaw}">${escapeHtml(row.raw_content || "暂无原始正文。")}</p>
+          </div>
+          <div class="detail-section">
+            <b>PM 判断</b>
+            <p class="${clampTakeaway}">${escapeHtml(row.pm_takeaway)}</p>
+          </div>
+          <div class="detail-section">
+            <b>我方启发</b>
+            <p class="${clampTakeaway}">${escapeHtml(row.inspiration || "暂无启发。")}</p>
+          </div>
+          <div class="score-grid">
+            <div class="score-card"><span>影响分</span><strong>${row.impact_score}/5</strong></div>
+            <div class="score-card"><span>机会分</span><strong>${row.opportunity_score || 3}/5</strong></div>
+            <div class="score-card"><span>置信度</span><strong>${row.confidence_score || 3}/5</strong></div>
+          </div>
+          <div class="detail-section">
+            <b>Agent 评分</b>
+            <p>事实分类 ${agentScores.fact_classifier || "-"}，产品策略 ${agentScores.product_strategy || "-"}，影响评估 ${agentScores.impact_evaluator || "-"}。</p>
+          </div>
+          <div class="detail-section">
+            <b>建议行动</b>
+            <ul>${actionItems || "<li>暂无建议行动。</li>"}</ul>
+          </div>
+          <div class="detail-section">
+            <b>来源链接</b>
+            <p><a href="${escapeHtml(row.url)}" target="_blank" rel="noreferrer">${escapeHtml(row.url)}</a></p>
+          </div>
+        `;
+      }
+
+      async function loadSources() {
+        state.sources = await api("/sources");
+        $("sourceList").innerHTML = state.sources
+          .map(
+            (s) => `<div class="source"><b>${escapeHtml(s.name)}</b><small>${s.market === "domestic" ? "国内" : "海外"} · ${escapeHtml(s.domain)} · P${s.priority}</small></div>`
+          )
+          .join("");
+        $("sourceFilter").innerHTML =
+          `<option value="">全部来源</option>` +
+          state.sources
+            .filter((s) => !$("marketFilter").value || s.market === $("marketFilter").value)
+            .map((s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`)
+            .join("");
+      }
+
+      async function loadHealth() {
+        const rows = await api("/source-health");
+        $("healthList").innerHTML =
+          rows
+            .slice(0, 8)
+            .map((row) => {
+              const statusClass = row.status === "success" ? "ok" : "bad";
+              const label = row.status === "success" ? "成功" : "失败";
+              return `<div class="health">
+                <b>${escapeHtml(row.source_name)}</b>
+                <small><span class="${statusClass}">${label}</span> · ${row.market === "domestic" ? "国内" : "海外"} · ${escapeHtml(row.quality_tier)} · ${row.collected_count} 条</small>
+                <small>${escapeHtml(row.target_url)}</small>
+              </div>`;
+            })
+            .join("") || `<div class="health"><small>暂无采集记录</small></div>`;
+      }
+
+      async function loadCategories() {
+        const categories = await api("/categories");
+        $("categoryFilter").innerHTML =
+          `<option value="">全部分类</option>` +
+          categories.map((category) => `<option value="${escapeHtml(category)}">${escapeHtml(category)}</option>`).join("");
+      }
+
+      async function loadStats() {
+        const stats = await api("/stats");
+        $("sourceCount").textContent = stats.sources;
+        $("rawCount").textContent = stats.raw_items;
+        $("insightCount").textContent = stats.insights;
+        $("reportState").textContent = stats.latest_report ? "已生成" : "无";
+      }
+
+      function renderInsights() {
+        const total = state.insights.length;
+        const maxPage = Math.max(1, Math.ceil(total / state.pageSize));
+        state.page = Math.min(state.page, maxPage);
+        const start = (state.page - 1) * state.pageSize;
+        const pageRows = state.insights.slice(start, start + state.pageSize);
+        $("insightRows").innerHTML =
+          pageRows
+            .map(
+              (row) => `<tr class="insight-row ${row.id === state.selectedId ? "active" : ""}" data-id="${row.id}">
+                <td class="title-cell"><span class="source-name">${escapeHtml(row.source_name)}</span>${escapeHtml(row.title)}</td>
+                <td><span class="tag">${escapeHtml(row.category)}</span></td>
+                <td>${escapeHtml(row.pm_takeaway)}</td>
+                <td><span class="score">${row.impact_score}</span></td>
+              </tr>`
+            )
+            .join("") || `<tr><td colspan="4">暂无洞察。</td></tr>`;
+        $("pagerText").textContent = `第 ${state.page} / ${maxPage} 页，共 ${total} 条`;
+        $("pageStatus").textContent = `每页 ${state.pageSize} 条，点击动态查看详情`;
+        $("prevPage").disabled = state.page <= 1;
+        $("nextPage").disabled = state.page >= maxPage;
+        document.querySelectorAll(".insight-row").forEach((row) => {
+          row.addEventListener("click", () => selectInsight(Number(row.dataset.id)));
+        });
+      }
+
+      function selectInsight(id) {
+        state.selectedId = id;
+        renderSidePanel();
+        renderInsights();
+      }
+
+      function renderSidePanel() {
+        $("sideTitle").textContent = "洞察详情";
+        const row = selectedInsight();
+        if (!row) {
+          $("detailPanel").innerHTML = "<p>暂无洞察。</p>";
+          return;
+        }
+        state.selectedId = row.id;
+        $("detailPanel").innerHTML = `
+          ${renderDetailSections(row, true)}
+          <div class="detail-actions">
+            <button class="btn primary" id="openModal">查看完整详情</button>
+          </div>
+        `;
+        $("openModal").addEventListener("click", openDetailModal);
+      }
+
+      function openDetailModal() {
+        const row = selectedInsight();
+        if (!row) return;
+        $("modalTitle").textContent = row.title;
+        $("modalBody").innerHTML = renderDetailSections(row, false);
+        $("detailModal").hidden = false;
+        $("closeModal").focus();
+      }
+
+      function closeDetailModal() {
+        $("detailModal").hidden = true;
+        $("modalBody").innerHTML = "";
+      }
+
+      async function loadInsights() {
+        const market = $("marketFilter").value;
+        const source = $("sourceFilter").value;
+        const category = $("categoryFilter").value;
+        const minImpact = $("impactFilter").value;
+        const params = new URLSearchParams({ limit: "200", days: "90", min_impact: minImpact });
+        if (market) params.set("market", market);
+        if (source) params.set("source_ids", source);
+        if (category) params.set("categories", category);
+        state.insights = await api(`/insights?${params.toString()}`);
+        if (!state.selectedId && state.insights[0]) {
+          state.selectedId = state.insights[0].id;
+        } else if (!state.insights.some((row) => row.id === state.selectedId)) {
+          state.selectedId = state.insights[0]?.id || null;
+        }
+        renderInsights();
+        renderSidePanel();
+      }
+
+      async function refresh() {
+        const selectedSource = $("sourceFilter").value;
+        const selectedCategory = $("categoryFilter").value;
+        const selectedMarket = $("marketFilter").value;
+        await loadSources();
+        await loadCategories();
+        $("marketFilter").value = selectedMarket;
+        if (selectedSource) $("sourceFilter").value = selectedSource;
+        if (selectedCategory) $("categoryFilter").value = selectedCategory;
+        await Promise.all([loadStats(), loadHealth(), loadInsights()]);
+        $("statusText").textContent = `已同步：${new Date().toLocaleString()}`;
+      }
+
+      function showLoadError(err) {
+        const message = err?.message || "接口连接失败";
+        $("statusText").textContent = `加载失败：${message}`;
+        $("sourceList").innerHTML =
+          `<div class="source"><small>没有连接到后端服务。请确认已打开 http://127.0.0.1:8010/</small></div>`;
+        $("healthList").innerHTML =
+          `<div class="health"><small>后端服务不可用，暂时无法读取采集健康状态。</small></div>`;
+        $("insightRows").innerHTML =
+          `<tr><td colspan="4">接口连接失败，请确认后端服务正在运行。</td></tr>`;
+        $("detailPanel").innerHTML =
+          `<p>请使用 FastAPI 服务地址打开页面：<b>http://127.0.0.1:8010/</b></p>`;
+      }
+
+      $("prevPage").addEventListener("click", () => {
+        state.page = Math.max(1, state.page - 1);
+        renderInsights();
+      });
+
+      $("nextPage").addEventListener("click", () => {
+        state.page += 1;
+        renderInsights();
+      });
+
+      $("applyFilters").addEventListener("click", async () => {
+        state.page = 1;
+        await loadSources();
+        await loadInsights();
+      });
+
+      $("closeModal").addEventListener("click", closeDetailModal);
+
+      $("detailModal").addEventListener("click", (event) => {
+        if (event.target === $("detailModal")) closeDetailModal();
+      });
+
+      function openReportModal() {
+        $("reportModal").hidden = false;
+        $("confirmReportDownload").focus();
+      }
+
+      function closeReportModal() {
+        $("reportModal").hidden = true;
+      }
+
+      function syncReportDays() {
+        const map = { daily: "1", weekly: "7", monthly: "30" };
+        const cycle = $("reportCycle").value;
+        if (map[cycle]) {
+          $("reportDays").value = map[cycle];
+          $("reportDays").disabled = true;
+        } else {
+          $("reportDays").disabled = false;
+        }
+      }
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !$("detailModal").hidden) {
+          closeDetailModal();
+        }
+      });
+
+      $("runBtn").addEventListener("click", async () => {
+        setBusy(true, "正在采集、去重、分析并生成报告");
+        try {
+          await api("/run", {
+            method: "POST",
+            body: JSON.stringify({ days: Number($("reportDays").value), make_report: false, analyze_limit: 5 }),
+          });
+          await downloadApi("/reports/download", reportPayload());
+          await refresh();
+        } finally {
+          setBusy(false, `已完成：${new Date().toLocaleString()}`);
+        }
+      });
+
+      $("reportBtn").addEventListener("click", async () => {
+        openReportModal();
+      });
+
+      $("closeReportModal").addEventListener("click", closeReportModal);
+      $("cancelReportModal").addEventListener("click", closeReportModal);
+      $("reportModal").addEventListener("click", (event) => {
+        if (event.target === $("reportModal")) closeReportModal();
+      });
+      $("reportCycle").addEventListener("change", syncReportDays);
+
+      $("confirmReportDownload").addEventListener("click", async () => {
+        setBusy(true, "正在生成 Word 报告");
+        try {
+          await downloadApi("/reports/download", reportPayload());
+          closeReportModal();
+          await refresh();
+        } finally {
+          setBusy(false, `已完成：${new Date().toLocaleString()}`);
+        }
+      });
+
+      syncReportDays();
+      refresh().catch(showLoadError);
+    </script>
+  </body>
+</html>

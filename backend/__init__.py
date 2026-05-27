@@ -1,0 +1,2 @@
+"""Competitor intelligence agent backend."""
+

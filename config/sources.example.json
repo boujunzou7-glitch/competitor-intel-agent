@@ -1,0 +1,34 @@
+{
+  "sources": [
+    {
+      "id": "shopify_developer_changelog",
+      "name": "Shopify Developer Changelog",
+      "domain": "shopify.dev",
+      "category": "developer_platform",
+      "priority": 5,
+      "targets": [
+        {
+          "type": "rss",
+          "url": "https://shopify.dev/changelog/feed.xml",
+          "quality_tier": "high",
+          "parser": "rss_feed"
+        }
+      ]
+    },
+    {
+      "id": "bigcommerce_developer_changelog",
+      "name": "BigCommerce Developer Changelog",
+      "domain": "docs.bigcommerce.com",
+      "category": "ecommerce_platform",
+      "priority": 4,
+      "targets": [
+        {
+          "type": "html",
+          "url": "https://docs.bigcommerce.com/developer/changelog",
+          "quality_tier": "medium",
+          "parser": "generic_changelog_page"
+        }
+      ]
+    }
+  ]
+}

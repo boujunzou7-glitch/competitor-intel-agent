@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*.db
+data/*.db-*
+reports/*.md
+reports/*.docx
+*.log
+*.out.log
+*.err.log
+uvicorn.out.log
+uvicorn.err.log

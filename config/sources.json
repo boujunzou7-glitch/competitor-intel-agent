@@ -1,0 +1,170 @@
+{
+  "sources": [
+    {
+      "id": "jd_yanxi",
+      "name": "京东言犀",
+      "domain": "yanxi.jd.com",
+      "market": "domestic",
+      "category": "customer_service_ai",
+      "priority": 5,
+      "targets": [
+        {
+          "type": "html",
+          "url": "https://yanxi.jd.com/",
+          "quality_tier": "high",
+          "parser": "official_product_page"
+        }
+      ]
+    },
+    {
+      "id": "douyin_compass",
+      "name": "抖音电商罗盘",
+      "domain": "compass.jinritemai.com",
+      "market": "domestic",
+      "category": "commerce_analytics",
+      "priority": 5,
+      "targets": [
+        {
+          "type": "html",
+          "url": "https://compass.jinritemai.com/",
+          "quality_tier": "high",
+          "parser": "official_product_page"
+        }
+      ]
+    },
+    {
+      "id": "douyin_seller_school",
+      "name": "抖音电商学习中心",
+      "domain": "school.jinritemai.com",
+      "market": "domestic",
+      "category": "seller_enablement",
+      "priority": 4,
+      "targets": [
+        {
+          "type": "html",
+          "url": "https://school.jinritemai.com/doudian/wap?from=map&should_full_screen=1",
+          "quality_tier": "medium",
+          "parser": "official_learning_center"
+        }
+      ]
+    },
+    {
+      "id": "douyin_fxg",
+      "name": "抖店官网",
+      "domain": "fxg.jinritemai.com",
+      "market": "domestic",
+      "category": "seller_platform",
+      "priority": 4,
+      "targets": [
+        {
+          "type": "html",
+          "url": "https://fxg.jinritemai.com/?source=sf-homepage",
+          "quality_tier": "medium",
+          "parser": "official_seller_platform"
+        }
+      ]
+    },
+    {
+      "id": "oceanengine_products",
+      "name": "巨量引擎产品矩阵",
+      "domain": "oceanengine.com",
+      "market": "domestic",
+      "category": "ad_marketing_ai",
+      "priority": 4,
+      "targets": [
+        {
+          "type": "html",
+          "url": "https://www.oceanengine.com/products",
+          "quality_tier": "medium",
+          "parser": "official_product_page"
+        }
+      ]
+    },
+    {
+      "id": "baidu_xiling",
+      "name": "百度智能云曦灵",
+      "domain": "cloud.baidu.com",
+      "market": "domestic",
+      "category": "digital_human_ai",
+      "priority": 4,
+      "targets": [
+        {
+          "type": "html",
+          "url": "https://cloud.baidu.com/product/open-special.html",
+          "quality_tier": "medium",
+          "parser": "official_product_page"
+        }
+      ]
+    },
+    {
+      "id": "shopify_changelog",
+      "name": "Shopify Changelog",
+      "domain": "changelog.shopify.com",
+      "market": "overseas",
+      "category": "ecommerce_platform",
+      "priority": 5,
+      "targets": [
+        {
+          "type": "html",
+          "url": "https://changelog.shopify.com/",
+          "quality_tier": "medium",
+          "parser": "generic_changelog_page"
+        }
+      ]
+    },
+    {
+      "id": "shopify_developer_changelog",
+      "name": "Shopify Developer Changelog",
+      "domain": "shopify.dev",
+      "market": "overseas",
+      "category": "developer_platform",
+      "priority": 5,
+      "targets": [
+        {
+          "type": "rss",
+          "url": "https://shopify.dev/changelog/feed.xml",
+          "quality_tier": "high",
+          "parser": "rss_feed"
+        },
+        {
+          "type": "html",
+          "url": "https://shopify.dev/changelog",
+          "quality_tier": "medium",
+          "parser": "generic_changelog_page"
+        }
+      ]
+    },
+    {
+      "id": "amazon_seller_assistant_ai",
+      "name": "Amazon Seller Assistant AI",
+      "domain": "aboutamazon.com",
+      "market": "overseas",
+      "category": "marketplace_ai",
+      "priority": 4,
+      "targets": [
+        {
+          "type": "html",
+          "url": "https://www.aboutamazon.com/news/innovation-at-amazon/seller-assistant-agentic-ai",
+          "quality_tier": "high",
+          "parser": "official_news_article"
+        }
+      ]
+    },
+    {
+      "id": "adobe_express_release_notes",
+      "name": "Adobe Express Release Notes",
+      "domain": "helpx.adobe.com",
+      "market": "overseas",
+      "category": "creative_ai",
+      "priority": 3,
+      "targets": [
+        {
+          "type": "html",
+          "url": "https://helpx.adobe.com/express/web/whats-new/new-features/release-notes.html",
+          "quality_tier": "high",
+          "parser": "release_notes_page"
+        }
+      ]
+    }
+  ]
+}
